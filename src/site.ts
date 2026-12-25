@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 export const site = {
   name: 'Mohammad Khan',
   description:
-    'Mohammad Khan is a software development manager in New York City, writing about leadership, technology and lessons learned.',
+    'Mohammad Khan is a software engineering manager in New York City, writing about leadership, technology and lessons learned.',
   analyticsId: 'G-XPHDX42PRG',
   contactUrl: 'https://www.linkedin.com/in/mohammad-i-khan/',
   profiles: [

@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description = site.description, published } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, software development manager`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, software engineering manager`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/images/social.png', Astro.site);
 const nav = [

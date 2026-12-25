@@ -100,6 +100,16 @@ footer a { padding-block: 8px; }
 .rows ul { margin: 0; padding-left: 20px; }
 .rows li + li { margin-top: 6px; }
 
+/* Experience and projects */
+.rows .dates { color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.5; }
+.rows h3 { margin: 0; }
+.rows dd .muted, .projects .muted { margin-bottom: 8px; }
+.rows dd p:last-child { margin: 0; }
+.projects { margin: 0; padding: 0; list-style: none; }
+.projects li { padding-block: 24px; border-top: 1px solid var(--line); }
+.projects h2 { margin: 0; font-size: 20px; }
+.projects p { max-width: 680px; margin-bottom: 8px; }
+
 /* Post lists */
 .posts { margin: 0 0 20px; padding: 0; list-style: none; }
 .posts li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 2px 24px; align-items: baseline; padding-block: 18px; border-top: 1px solid var(--line); }
