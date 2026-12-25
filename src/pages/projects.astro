@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+
+const projects = [
+  {
+    name: 'Cloud migration to Azure',
+    place: 'New York City Campaign Finance Board',
+    text: 'Led the move of web applications from on-premise hosting to Microsoft Azure, which improved connectivity and let services scale automatically. Datadog reporting then covered applications, servers and virtual machines in one place.',
+  },
+  {
+    name: 'Faster releases',
+    place: 'New York City Campaign Finance Board',
+    text: 'Set up CI/CD pipelines in Azure DevOps with a cleaner branching strategy. Integration, release and testing went from 1–2 hours to minutes.',
+  },
+  {
+    name: 'Campaign disclosure data',
+    place: 'New York City Campaign Finance Board',
+    text: 'Rebuilt an outdated web forms application that displays campaign disclosure data. I designed the application architecture, managed the backlog and worked with a UI/UX designer.',
+  },
+  {
+    name: 'This website',
+    place: 'Personal',
+    text: 'Started in 2022 on Hugo with a ready-made theme, now built with Astro and hosted on Netlify. Posts are Markdown files, written in a small editor on the site.',
+    link: { label: 'View the code on GitHub', url: 'https://github.com/mkhan117/mkhandev' },
+  },
+];
+---
+
+<Base title="Projects" description="Selected work by Mohammad Khan: a cloud migration, faster releases, public disclosure data and this site.">
+  <h1>Projects</h1>
+  <ul class="projects">
+    {
+      projects.map(({ name, place, text, link }) => (
+        <li>
+          <h2>{name}</h2>
+          <p class="muted">{place}</p>
+          <p>{text}</p>
+          {link && <a href={link.url}>{link.label}</a>}
+        </li>
+      ))
+    }
+  </ul>
+</Base>

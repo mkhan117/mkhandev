@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+const experience = [
+  {
+    dates: 'Nov 2022 – present',
+    role: 'Software Engineering Manager',
+    place: 'Aya Healthcare',
+    text: 'I manage a team of software engineers who build and run key financial systems. We found the bottlenecks in our most resource-intensive work and improved the architecture around them, which made data processing significantly faster. I also coach engineers one-on-one and keep a remote team working well across time zones.',
+  },
+  {
+    dates: 'Sep 2018 – Nov 2022',
+    role: 'Software Development Manager',
+    place: 'New York City Campaign Finance Board',
+    text: 'I oversaw web applications and cloud infrastructure. We moved from on-premise hosting to Microsoft Azure, added Datadog monitoring, and set up CI/CD pipelines that cut integration, release and testing time from 1–2 hours to minutes.',
+  },
+  {
+    dates: 'Sep 2015 – Sep 2018',
+    role: 'Senior Lead Developer',
+    place: 'New York City Campaign Finance Board',
+    text: 'I led .NET web projects, including information-sharing applications delivered to a deadline of about six months, and the rebuild of an outdated application that displays campaign disclosure data.',
+  },
+  {
+    dates: 'Feb 2015 – Sep 2015',
+    role: 'Software Engineer',
+    place: 'New York City Campaign Finance Board',
+    text: 'I delivered an application update, on my own, that streamlined how campaign spending is tracked.',
+  },
+  {
+    dates: 'Sep 2012 – Feb 2015',
+    role: 'Intern, then Computer Associate',
+    place: 'NYC Department of Citywide Administrative Services',
+    text: 'I built web pages and applications across the full stack, moved a complex application to a three-tier architecture, and helped bring the intranet sites onto a newer version of Umbraco.',
+  },
+];
+---
+
+<Base
+  title="About"
+  description="Mohammad Khan’s path from a first website in high school to managing software engineers, with a full work timeline."
+>
+  <h1>About me</h1>
+  <div class="prose">
+    <p>
+      I’m a Software Engineering Manager at Aya Healthcare, based in New York City. Before that I spent ten years
+      building software and leading teams for New York City agencies.
+    </p>
+    <p>
+      I grew up surrounded by technology, starting with my brother’s Commodore 64 and Atari. I built my first website
+      in high school, then some for other businesses, and earned a Java programming certificate along the way. I
+      studied computer science around the 2001 dotcom bust, and kept up my web development throughout.
+    </p>
+    <p>I also enjoy building my own PCs and casual gaming.</p>
+    <h2>Experience</h2>
+  </div>
+  <dl class="rows">
+    {
+      experience.map(({ dates, role, place, text }) => (
+        <div>
+          <dt class="dates">{dates}</dt>
+          <dd>
+            <h3>{role}</h3>
+            <p class="muted">{place}</p>
+            <p>{text}</p>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="prose">
+    <h2>Never stop growing</h2>
+    <p>
+      That’s my motto. If you’d like to work with someone who is deeply passionate about technology, and who pushes
+      for self and team growth, efficiency and high impact, <a href={site.contactUrl}>connect with me on LinkedIn</a>.
+    </p>
+  </div>
+</Base>

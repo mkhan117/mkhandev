@@ -1,0 +1,119 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  published?: Date;
+}
+
+const { title, description = site.description, published } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, software engineering manager`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/images/social.png', Astro.site);
+const nav = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+  { name: 'Writing', href: '/writing/' },
+  { name: 'Projects', href: '/projects/' },
+];
+const isCurrent = (href: string) =>
+  href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href);
+// Netlify sets CONTEXT, so previews and local builds are not counted.
+const analytics = process.env.CONTEXT === 'production';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={site.name} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    {
+      analytics && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analyticsId}`} />
+          <script is:inline define:vars={{ id: site.analyticsId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', id);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="logo" href="/">{site.name}</a>
+        <nav aria-label="Main" style="display: contents">
+          <ul>
+            {
+              nav.map(({ name, href }) => (
+                <li>
+                  <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                    {name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <button class="theme" type="button" aria-label="Light theme" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M10 2a8 8 0 0 0 0 16z" fill="currentColor"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <span>{site.name}</span>
+        {site.profiles.map(({ name, url }) => <a href={url}>{name}</a>)}
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>('.theme')!;
+      const sync = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {}
+        sync();
+      });
+      sync();
+    </script>
+  </body>
+</html>

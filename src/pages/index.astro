@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, site } from '../site';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+
+<Base>
+  <section class="hero">
+    <div>
+      <h1>Hey there, I’m Mohammad.</h1>
+      <p class="lead">
+        I’m a software engineering manager in New York City. I lead the team behind key financial systems at Aya
+        Healthcare, and I write about leadership, technology and what I’m learning.
+      </p>
+      <div class="links">
+        <a class="button" href={site.contactUrl}>Connect on LinkedIn</a>
+        {
+          site.profiles
+            .filter(({ url }) => url !== site.contactUrl)
+            .map(({ name, url }) => <a href={url}>{name}</a>)
+        }
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+    <img src="/images/uploads/avataaars.png" alt="" width="148" height="157" />
+  </section>
+
+  <section>
+    <h2>At a glance</h2>
+    <dl class="rows">
+      <div>
+        <dt>Now</dt>
+        <dd>Software Engineering Manager at Aya Healthcare, leading a remote team across time zones</dd>
+      </div>
+      <div>
+        <dt>Focus</dt>
+        <dd>Engineering leadership, system performance, cloud and delivery, coaching engineers</dd>
+      </div>
+      <div>
+        <dt>Milestones</dt>
+        <dd>
+          <ul>
+            <li>Led the New York City Campaign Finance Board’s move from on-premise hosting to Microsoft Azure</li>
+            <li>Cut integration, release and testing time there from 1–2 hours to minutes</li>
+            <li>Went from intern to software development manager in six years, across two city agencies</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+    <a href="/about/">More about me →</a>
+  </section>
+
+  <section>
+    <h2>Recent writing</h2>
+    <PostList posts={posts} />
+    <a href="/writing/">Read all posts →</a>
+  </section>
+</Base>

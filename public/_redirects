@@ -1,0 +1,9 @@
+# Addresses from the previous Hugo site
+/posts/2022-07-13-personal-site-up-and-running/*  /writing/personal-site-up-and-running/  301
+/posts/*       /writing/   301
+/blog/*        /writing/   301
+/archive/*     /writing/   301
+/tags/*        /writing/   301
+/categories/*  /writing/   301
+/showcase/*    /projects/  301
+/index.xml     /rss.xml    301

@@ -1,10 +1,11 @@
 ---
 title: Personal site up and running!
-date: 2022-07-13T20:27:19.656Z
-author: Mohammad Khan
-cover: images/uploads/hugo_netlifycms_netlify_logos.png
-description: Finally have my personal site up using Hugo and Netlifycms running on Netlify
+date: 2022-07-13
+description: Finally have my personal site up using Hugo and Netlify CMS, running on Netlify.
 ---
+
+![Hugo, Netlify CMS and Netlify logos](/images/uploads/hugo_netlifycms_netlify_logos.png)
+
 It took me a while, but I finally got around to getting my personal website up and running once again. I have gone through many iterations and domains in the past and mostly using WordPress. WordPress generally tends to be the easiest and fastest to get up and running if you are using a hosting provider. Most hosting providers generally offer a dedicated WordPress site from the start, which makes it simple to get going.
 
 
